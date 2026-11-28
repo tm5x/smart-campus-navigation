@@ -58,6 +58,8 @@ int main(int argc, char* argv[]) {
         cout << "7. Search department\n";
         cout << "8. Display department hierarchy\n";
         cout << "9. Run preorder travrsal\n";
+        cout << "10. Find shortest path between buildings\n";
+        cout << "11. Search facility by name\n";
         cout << "0. Exit\n";
 
         cout << "\nEnter your choice: ";
@@ -71,7 +73,7 @@ int main(int argc, char* argv[]) {
 
         //check for invalid menu input
         if (!(ss >> choice) || (ss >> extra)) {
-            cout << "Invalid input. Enter a number from 1 to 9.\n";
+            cout << "Invalid input. Enter a number from 1 to 11.\n";
             continue;
         }
         //menu choices
@@ -148,6 +150,10 @@ int main(int argc, char* argv[]) {
             }
 
             case 7: {
+                if (departments.isEmpty()) {
+                    cout << "No departments loaded\n";
+                    break;
+                }
                 //member C - search for a department
                 string name;
 
@@ -175,12 +181,37 @@ int main(int argc, char* argv[]) {
                 departments.preorder();
                 break;
 
+                        case 10: {
+                //member B - shortest path (BFS with parents)
+                string startName;
+                string destName;
+
+                cout << "Starting building: ";
+                getline(cin, startName);
+                cout << "Destination building: ";
+                getline(cin, destName);
+
+                campus.shortestPath(startName, destName);
+                break;
+            }
+
+            case 11: {
+                //member A - search facility by name
+                string name;
+
+                cout << "Enter facility name: ";
+                getline(cin, name);
+
+                facilites.searchByName(name);
+                break;
+            }
+
             case 0:
                 cout << "Exit program. Goodbye!\n";
                 return 0;
 
             default: {
-                cout << "Invalid choice. Choose 0 through 9.\n";
+                cout << "Invalid choice. Choose 0 through 11.\n";
                 break;
             }
         }

@@ -24,6 +24,8 @@ private:
     int countNodes(DepartmentNode* node);
     int countLeaves(DepartmentNode* node);
     int getHeight(DepartmentNode* node);
+    // recursive search that passes the parent and depth down to each child
+    bool searchNode(DepartmentNode* node, DepartmentNode* parent, int depth, const string& target);
 
 public:
     DepartmentTree();

@@ -273,46 +273,49 @@ void DepartmentTree::loadFromFile(string filename) {
          << rejected << " rejected\n";
 }
 
+// Searches the tree, passing the parent and depth down
+bool DepartmentTree::searchNode(DepartmentNode* node, DepartmentNode* parent,
+                                int depth, const string& target) {
+    if (node == nullptr) {
+        return false;
+    }
+
+    if (toUpper(node->name) == target) {
+        cout << "Department: " << node->name << endl;
+
+        if (parent == nullptr) {
+            cout << "Parent: None\n";
+        }
+        else {
+            cout << "Parent: " << parent->name << endl;
+        }
+
+        cout << "Direct children: " << node->children.size() << endl;
+        cout << "Depth: " << depth << endl;
+        return true;
+    }
+
+    for (size_t i = 0; i < node->children.size(); i++) {
+        if (searchNode(node->children[i], node, depth + 1, target)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 // Searches and displays department information
 void DepartmentTree::searchDepartment(string name) {
-    name = trim(name);
-
-    if (name.empty()) {
-        cout << "Error: Department name cannot be empty.\n";
+    if (isEmpty()) {
+        cout << "No departments loaded\n";
         return;
     }
 
-    DepartmentNode* found = findNode(root, name);
+    string target = toUpper(trim(name));
 
-    if (found == nullptr) {
-        cout << "Department not found: "
-             << name << endl;
-        return;
+    if (!searchNode(root, nullptr, 0, target)) {
+        cout << "Department not found.\n";
     }
-
-    // Calculate depth by moving toward the root
-    int depth = 0;
-    DepartmentNode* current = found;
-
-    while (current->parent != nullptr) {
-        depth++;
-        current = current->parent;
-    }
-
-    cout << "Department: " << found->name << endl;
-
-    if (found->parent == nullptr) {
-        cout << "Parent: None\n";
-    }
-    else {
-        cout << "Parent: "
-             << found->parent->name << endl;
-    }
-
-    cout << "Direct children: "
-         << found->children.size() << endl;
-
-    cout << "Depth: " << depth << endl;
 }
 
 // Prints departments with four spaces per level

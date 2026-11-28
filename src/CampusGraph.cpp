@@ -5,13 +5,23 @@
 #include <queue>
 #include <fstream>
 #include <cctype>
+#include <algorithm>
+
+
 using namespace std;
 
+static string upperText(string s) {
+    for (size_t i = 0; i < s.size(); i++) {
+        s[i] = (char)toupper((unsigned char)s[i]);
+    }
+    return s;
+}
+
+// adds a building to the graph unless it is already there
+// FindBuilding ignores case, so "library" counts as a duplicate of "Library"
 void CampusGraph::addBuilding(string buildingName) {
-    for (int i = 0; i < buildings.size(); i++) {
-        if (buildingName == buildings[i].buildingName) {
-            return;
-        }
+    if (FindBuilding(buildingName) != -1) {
+        return;
     }
 
     Building newBuilding;
@@ -20,8 +30,9 @@ void CampusGraph::addBuilding(string buildingName) {
 }
 
 int CampusGraph::FindBuilding(string buildingName) const {
-    for (int i = 0; i < buildings.size(); i++) {
-        if (buildingName == buildings[i].buildingName) {
+    string target = upperText(buildingName);
+    for (int i = 0; i < (int)buildings.size(); i++) {
+        if (upperText(buildings[i].buildingName) == target) {
             return i;
         }
     }
@@ -36,33 +47,45 @@ string CampusGraph::getBuildingName(int index) const{
 
 }
 
+// adds an undirected edge between two buildings
+// the edge is stored in both buildings' neighbor lists, so A|B and B|A are the same edge
 void CampusGraph::Connect(string buildingName, string neighborName) {
     int index = FindBuilding(buildingName);
     int neighborIndex = FindBuilding(neighborName);
 
+    // both buildings must already be loaded from buildings.txt
     if (index == -1) {
-        cout << "Building not found" << endl;
+        cout << "Warning: unknown building \"" << buildingName << "\" in connection" << endl;
         return;
     }
     if (neighborIndex == -1) {
-        cout << "Building not found" << endl;
+        cout << "Warning: unknown building \"" << neighborName << "\" in connection" << endl;
         return;
     }
 
+    // a building connected to itself is not a valid edge
     if (index == neighborIndex) {
-        cout << "Error" << endl;
+        cout << "Warning: a building cannot connect to itself (" << buildingName << ")" << endl;
         return;
     }
 
-    for (int j = 0; j < buildings[index].neighbors.size(); j++) {
-        if (neighborName == buildings[index].neighbors[j]) {
+    // use the spelling from buildings.txt, not however connections.txt typed it
+    string fromName = buildings[index].buildingName;
+    string toName = buildings[neighborIndex].buildingName;
+
+    // skip the edge if it already exists, so each edge is only counted once
+    for (size_t j = 0; j < buildings[index].neighbors.size(); j++) {
+        if (buildings[index].neighbors[j] == toName) {
             return;
         }
     }
 
-    buildings[index].neighbors.push_back(neighborName);
-    buildings[neighborIndex].neighbors.push_back(buildingName);
+    // neighbors are added in file order and never sorted
+    buildings[index].neighbors.push_back(toName);
+    buildings[neighborIndex].neighbors.push_back(fromName);
 }
+
+
 
 void CampusGraph::DisplayGraph() {
     if (buildings.size() == 0) {
@@ -163,4 +186,70 @@ void CampusGraph::LoadConnections(string filename) {
         if (bar == string::npos) continue;
         Connect(trimText(line.substr(0, bar)), trimText(line.substr(bar + 1)));
     }
+
+    
+}
+
+void CampusGraph::shortestPath(string startName, string destName) {
+    startName = trimText(startName);
+    destName = trimText(destName);
+
+    int start = FindBuilding(startName);
+    int dest = FindBuilding(destName);
+
+    if (start == -1 || dest == -1) {
+        if (start == -1) {
+            cout << "Unknown building: " << startName << endl;
+        }
+        if (dest == -1) {
+            cout << "Unknown building: " << destName << endl;
+        }
+        return;
+    }
+
+    const int NONE = -1;
+    queue<int> q;
+    vector<bool> visited(buildings.size(), false);
+    vector<int> parent(buildings.size(), NONE);
+
+    visited[start] = true;
+    parent[start] = NONE;
+    q.push(start);
+
+    while (!q.empty()) {
+        int current = q.front();
+        q.pop();
+
+        if (current == dest) {
+            break;
+        }
+
+        for (size_t j = 0; j < buildings[current].neighbors.size(); j++) {
+            int next = FindBuilding(buildings[current].neighbors[j]);
+            if (next == -1) {
+                continue;
+            }
+            if (!visited[next]) {
+                visited[next] = true;
+                parent[next] = current;
+                q.push(next);
+            }
+        }
+    }
+
+    if (!visited[dest]) {
+        cout << "No path exists" << endl;
+        return;
+    }
+
+    vector<int> path;
+    for (int at = dest; at != NONE; at = parent[at]) {
+        path.push_back(at);
+    }
+    reverse(path.begin(), path.end());
+
+    for (size_t i = 0; i < path.size(); i++) {
+        cout << buildings[path[i]].buildingName << endl;
+    }
+    cout << "Connections: " << path.size() - 1 << endl;
 }

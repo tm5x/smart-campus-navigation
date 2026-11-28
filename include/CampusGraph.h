@@ -14,6 +14,7 @@ struct Building {
 class CampusGraph {
   private:
     vector <Building> buildings;
+    
   public:
     void addBuilding(string buildingName);
     int FindBuilding(string buildingName) const;
@@ -22,6 +23,7 @@ class CampusGraph {
     void DisplayGraph();
     void DisplayStats();
     void bfs(string buildingName);
+    void shortestPath(string startName, string destName);
     void LoadBuildings(string filename);
     void LoadConnections(string filename);
 };

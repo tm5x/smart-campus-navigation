@@ -207,7 +207,7 @@ void FacilityDatabase::searchByName(const string& input) const {
 
     // let the user know there are no matches for their input
     if (matches == 0) {
-        cout << "No facilities named \"" << trim(input) << "\"." << endl;
+                cout << "No matching facilities." << endl;
     }
     cout << "Matches: " << matches << endl;
 }
