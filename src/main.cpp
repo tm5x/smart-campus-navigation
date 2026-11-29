@@ -14,10 +14,12 @@
 using namespace std;
 
 // will need a helper function here to deal with stray /r - trent
+// Update: each loader trims whitespace and \r itself, so Windows line endings are handled there
 
 int main(int argc, char* argv[]) {
     string dataDirectory = "data";
 
+    // an optional first argument chooses a different data folder, e.g. a campus test file
     if (argc > 1) {
         dataDirectory = argv[1];
     }
@@ -79,7 +81,7 @@ int main(int argc, char* argv[]) {
 
         //check for invalid menu input
         if (!(ss >> choice) || (ss >> extra)) {
-            cout << "Invalid input. Enter a number from 1 to 17.\n";
+            cout << "Invalid input. Enter a number from 0 to 17.\n";
             continue;
         }
         //menu choices

@@ -10,6 +10,7 @@
 
 using namespace std;
 
+// makes an uppercase copy of the text so building names can be compared ignoring case
 static string upperText(string s) {
     for (size_t i = 0; i < s.size(); i++) {
         s[i] = (char)toupper((unsigned char)s[i]);
@@ -86,7 +87,7 @@ void CampusGraph::Connect(string buildingName, string neighborName) {
 }
 
 
-
+// prints each building followed by its neighbors in the order the connections were loaded
 void CampusGraph::DisplayGraph() {
     if (buildings.size() == 0) {
         cout << "No buildings" << endl;
@@ -103,6 +104,7 @@ void CampusGraph::DisplayGraph() {
     }
 }
 
+// prints the building count, the edge count, and each building's degree
 void CampusGraph::DisplayStats() {
     cout << "Total buildings: " << buildings.size() << endl;
 
@@ -156,8 +158,7 @@ static string trimText(const string& s) {
     return s.substr(a, b - a + 1);
 }
 
-// error message if loading text doesn't work
-// code to go with the header file missing before
+// reads one building name per line, skipping blank lines and # comments
 void CampusGraph::LoadBuildings(string filename) {
     ifstream file(filename);
     if (!file.is_open()) {
@@ -171,6 +172,9 @@ void CampusGraph::LoadBuildings(string filename) {
         addBuilding(line);
     }
 }
+
+// reads "BuildingA|BuildingB" lines and connects each pair
+// lines with no | are skipped.
 
 void CampusGraph::LoadConnections(string filename) {
     ifstream file(filename);
@@ -190,6 +194,10 @@ void CampusGraph::LoadConnections(string filename) {
     
 }
 
+// finds the path with the fewest connections between two buildings
+// BFS reaches every building by the shortest route first, and parent[] records
+// where each building was reached from so the path can be rebuilt backwards
+
 void CampusGraph::shortestPath(string startName, string destName) {
     startName = trimText(startName);
     destName = trimText(destName);
@@ -207,6 +215,7 @@ void CampusGraph::shortestPath(string startName, string destName) {
         return;
     }
 
+    // NONE marks the start of the path, since the start has no parent
     const int NONE = -1;
     queue<int> q;
     vector<bool> visited(buildings.size(), false);
@@ -242,6 +251,8 @@ void CampusGraph::shortestPath(string startName, string destName) {
         return;
     }
 
+    // follow the parents from the destination back to the start, then we flip the order
+
     vector<int> path;
     for (int at = dest; at != NONE; at = parent[at]) {
         path.push_back(at);
@@ -253,6 +264,9 @@ void CampusGraph::shortestPath(string startName, string destName) {
     }
     cout << "Connections: " << path.size() - 1 << endl;
 }
+
+// prints building and edge counts, the highest-degree buildings, isolated buildings,
+// and how many separate connected groups the campus has
 
 void CampusGraph::DisplayConnectivityReport() {
     cout << "Total buildings: " << buildings.size() << endl;
@@ -270,6 +284,7 @@ void CampusGraph::DisplayConnectivityReport() {
     }
 
     else {
+        // first find the highest degree, then print buildings that have it
         int HighestDegree = 0;
 
         for (int i = 0; i < buildings.size(); i++) {
@@ -288,6 +303,7 @@ void CampusGraph::DisplayConnectivityReport() {
 
     cout << endl;
 
+    // an isolated building has no connections (degree 0)
     bool IsolatedBuilding = false;
 
     cout << "Isolated Buildings: ";
@@ -303,6 +319,7 @@ void CampusGraph::DisplayConnectivityReport() {
 
     cout << endl;
 
+    // count connected components: BFS started from an unvisited building finds one new group
     vector<bool>visited(buildings.size(), false);
     int Components = 0;
     for (int i = 0; i < buildings.size(); i++) {
