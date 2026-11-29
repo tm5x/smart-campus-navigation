@@ -23,7 +23,7 @@ int main(int argc, char* argv[]) {
     }
 
     //member A - facilites
-    FacilityDatabase facilites;
+    FacilityDatabase facilities;
     
     //member C - department tree
     DepartmentTree departments;
@@ -33,7 +33,7 @@ int main(int argc, char* argv[]) {
 
     campus.LoadBuildings(dataDirectory + "/buildings.txt");
     campus.LoadConnections(dataDirectory + "/connections.txt");
-    facilites.load(dataDirectory + "/facilities.txt", campus);
+    facilities.load(dataDirectory + "/facilities.txt", campus);
     departments.loadFromFile(dataDirectory + "/departments.txt");
 
 
@@ -87,7 +87,7 @@ int main(int argc, char* argv[]) {
 
             case 1: {
                 //member A - view all facilities
-                facilites.displayAll();
+                facilities.displayAll();
                 break;
             }
 
@@ -98,7 +98,7 @@ int main(int argc, char* argv[]) {
                 cout << "Enter facility ID: ";
                 getline(cin, id);
 
-                facilites.searchById(id);
+                facilities.searchById(id);
                 break;
             }
 
@@ -208,7 +208,7 @@ int main(int argc, char* argv[]) {
                 cout << "Enter facility name: ";
                 getline(cin, name);
 
-                facilites.searchByName(name);
+                facilities.searchByName(name);
                 break;
             }
 
@@ -253,18 +253,22 @@ int main(int argc, char* argv[]) {
             }
 
             case 16: {
-
+                //member A - facility category report
+                cout << "\nFacility Category Report:\n";
+                facilities.categoryReport();
+                break;
             }
 
             case 17: {
-
+                 // here is where graphg connectivity can go
+                break;
             }
             case 0:
                 cout << "Exit program. Goodbye!\n";
                 return 0;
 
             default: {
-                cout << "Invalid choice. Choose 0 through 11.\n";
+                cout << "Invalid choice. Choose 0 through 17.\n";
                 break;
             }
         }
