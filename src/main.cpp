@@ -253,9 +253,8 @@ int main(int argc, char* argv[]) {
             }
 
             case 16: {
-                //member A facility category report
+                //member A - facility category report
                 cout << "\nFacility Category Report:\n";
-
                 facilities.categoryReport();
                 break;
             }
@@ -273,7 +272,7 @@ int main(int argc, char* argv[]) {
                 return 0;
 
             default: {
-                cout << "Invalid choice. Choose 0 through 11.\n";
+                cout << "Invalid choice. Choose 0 through 17.\n";
                 break;
             }
         }

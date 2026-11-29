@@ -230,48 +230,77 @@ void FacilityDatabase::searchByCategory(const string& input) const {
     cout << "Matches: " << matches << endl;
 }
 
-// count and percentage for each category
-// categories that only differ by case are grouped, the first spelling is kept
+// count and percentage for each category, in the order each category first appears
+// categories that differ only by capitalization are grouped under the first spelling
 void FacilityDatabase::categoryReport() const {
+    int total = (int) records.size();
+
     // return early when empty so we never divide by zero
-    if (records.empty()) {
-        cout << "No facilities are available." << endl;
+    if (total == 0) {
+        cout << "No facilities available." << endl;
         cout << "Total: 0" << endl;
         return;
     }
 
-    // two lists that line up, counts[i] belongs to categories[i]
-    vector<string> categories;
-    vector<int> counts;
+    // one row per category: its first spelling and how many facilities use it
+    struct CategoryRow {
+        string category;
+        int count;
+    };
+    vector<CategoryRow> rows;
 
     for (size_t i = 0; i < records.size(); i++) {
+        string category = records[i].getCategory();
         bool found = false;
-        for (size_t j = 0; j < categories.size(); j++) {
-            if (toUpper(categories[j]) == toUpper(records[i].getCategory())) {
-                counts[j]++;
+
+        // look for an existing row, ignoring capitalization
+        for (size_t j = 0; j < rows.size(); j++) {
+            if (toUpper(rows[j].category) == toUpper(category)) {
+                rows[j].count++;
                 found = true;
                 break;
             }
         }
-        if (!found) { // "not false"
-            categories.push_back(records[i].getCategory());
-            counts.push_back(1);
+
+        // first time this category appears, keep its original spelling
+        if (!found) {
+            CategoryRow row;
+            row.category = category;
+            row.count = 1;
+            rows.push_back(row);
         }
     }
 
-    double total = (double) records.size();
+    // make the category column wide enough for the longest name
+    size_t width = 8; // length of "Category"
+    for (size_t i = 0; i < rows.size(); i++) {
+        if (rows[i].category.size() > width) {
+            width = rows[i].category.size();
+        }
+    }
+    width += 2;
+
+    cout << left << setw((int) width) << "Category"
+         << right << setw(6) << "Count"
+         << setw(12) << "Percentage" << endl;
 
     // one decimal place for the percentages
     cout << fixed << setprecision(1);
-    for (size_t i = 0; i < categories.size(); i++) {
-        cout << categories[i] << ": " << counts[i]
-             << " (" << (counts[i] * 100.0 / total) << "%)" << endl;
+    for (size_t i = 0; i < rows.size(); i++) {
+        double percentage = 100.0 * rows[i].count / total;
+        cout << left << setw((int) width) << rows[i].category
+             << right << setw(6) << rows[i].count
+             << setw(11) << percentage << "%" << endl;
     }
-    cout << "Total: " << records.size() << " (100.0%)" << endl;
+
+    cout << left << setw((int) width) << "Total"
+         << right << setw(6) << total
+         << setw(12) << "100.0%" << endl;
 
     // put the number formatting back to normal
     cout << defaultfloat << setprecision(6);
 }
+
 
 // ID | name | building | category
 void FacilityDatabase::printFacility(const Facility& facility) const {
