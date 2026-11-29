@@ -260,7 +260,11 @@ int main(int argc, char* argv[]) {
             }
 
             case 17: {
-                 // here is where graphg connectivity can go
+                //member B graph connectivity report
+                cout << "\nGraph Connectivity Report:\n";
+
+                campus.DisplayConnectivityReport();
+
                 break;
             }
             case 0:

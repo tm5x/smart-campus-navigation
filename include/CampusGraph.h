@@ -26,6 +26,7 @@ class CampusGraph {
     void shortestPath(string startName, string destName);
     void LoadBuildings(string filename);
     void LoadConnections(string filename);
+    void DisplayConnectivityReport();
 };
 
 #endif
