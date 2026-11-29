@@ -253,3 +253,84 @@ void CampusGraph::shortestPath(string startName, string destName) {
     }
     cout << "Connections: " << path.size() - 1 << endl;
 }
+
+void CampusGraph::DisplayConnectivityReport() {
+    cout << "Total buildings: " << buildings.size() << endl;
+
+    int TotalDegree = 0;
+
+    for (int i = 0; i < buildings.size(); i++) {
+        TotalDegree += buildings[i].neighbors.size();
+    } 
+    int TotalConnections = TotalDegree/2;
+    cout << "Total connections: " << TotalConnections << endl;
+
+    if (buildings.empty()) {
+        cout << "Highest Degree: None";
+    }
+
+    else {
+        int HighestDegree = 0;
+
+        for (int i = 0; i < buildings.size(); i++) {
+            if (buildings[i].neighbors.size() > HighestDegree) {
+                HighestDegree = buildings[i].neighbors.size();
+            }
+        }
+        cout << "Highest Degree (" << HighestDegree << "): ";
+
+        for (int i = 0; i < buildings.size(); i++) {
+            if (buildings[i].neighbors.size() == HighestDegree) {
+                cout << buildings[i].buildingName << " ";
+            } 
+        }
+    }
+
+    cout << endl;
+
+    bool IsolatedBuilding = false;
+
+    cout << "Isolated Buildings: ";
+    for (int i = 0; i < buildings.size(); i++) {
+        if (buildings[i].neighbors.size() == 0) {
+            IsolatedBuilding = true;
+            cout << buildings[i].buildingName << " ";
+        }
+    }
+    if (IsolatedBuilding == false) {
+         cout << "None";
+    }
+
+    cout << endl;
+
+    vector<bool>visited(buildings.size(), false);
+    int Components = 0;
+    for (int i = 0; i < buildings.size(); i++) {
+        if (visited[i] == true) {
+            continue;
+        }
+        if (visited[i] == false) {
+            Components += 1;
+
+            queue<int> c;
+            visited[i] = true;
+            c.push(i);
+
+            while (!c.empty()) {
+                int current = c.front();
+                c.pop();
+                for (int j = 0; j < buildings[current].neighbors.size(); j++) {
+                      int neighborIndex = FindBuilding(buildings[current].neighbors[j]);
+                      if (neighborIndex == -1) {
+                        continue;
+                    }
+                    if (visited[neighborIndex] == false) {
+                        visited[neighborIndex] = true;
+                        c.push(neighborIndex);
+                    }
+                }
+            }
+        }
+    }
+    cout << "Connected Components: " << Components << endl;
+}
