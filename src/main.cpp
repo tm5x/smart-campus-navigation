@@ -212,6 +212,38 @@ int main(int argc, char* argv[]) {
                 break;
             }
 
+            case 12: {
+                //member A search facility by category
+            }
+
+            case 13: {
+                //member C postorder traversal
+                cout << "\nPostorder Traversal:\n";
+                departments.postorder();
+                break;
+            }
+
+            case 14: {
+                //member C level-order traversal
+                cout << "\nLevel-Order Traversal:\n";
+                departments.levelOrder();
+                break;
+            }
+
+            case 15: {
+                //member C Department statistics
+                cout << "\nDepartment Statistics:\n";
+                departments.displayStatistics();
+                break;
+            }
+
+            case 16: {
+
+            }
+
+            case 17: {
+
+            }
             case 0:
                 cout << "Exit program. Goodbye!\n";
                 return 0;
