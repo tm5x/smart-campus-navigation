@@ -53,13 +53,19 @@ int main(int argc, char* argv[]) {
         cout << "2. Search facility by ID\n";
         cout << "3. View campus graph\n";
         cout << "4. Display graph counts and degrees\n";
-        cout << "5. Find reachable buildings (BFS)\n";
+        cout << "5. Find reachable buildings\n";
         cout << "6. Add department\n";
         cout << "7. Search department\n";
         cout << "8. Display department hierarchy\n";
-        cout << "9. Run preorder travrsal\n";
+        cout << "9. Preorder traversal\n";
         cout << "10. Find shortest path between buildings\n";
         cout << "11. Search facility by name\n";
+        cout << "12. Search facility by category\n";
+        cout << "13. Postorder traversal\n";
+        cout << "14. Level-order traversal\n";
+        cout << "15. Department statistics\n";
+        cout << "16. Facility category report\n";
+        cout << "17. Graph connectivity report\n";
         cout << "0. Exit\n";
 
         cout << "\nEnter your choice: ";
@@ -181,7 +187,7 @@ int main(int argc, char* argv[]) {
                 departments.preorder();
                 break;
 
-                        case 10: {
+            case 10: {
                 //member B - shortest path (BFS with parents)
                 string startName;
                 string destName;
