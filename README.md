@@ -3,7 +3,7 @@ Project 2 for CSCE 2110
 
 ## Project Description
 
-Menu driven C++ program that loads campus data from four different text files. This program also lets the user find campus facilities, explore building connections, and find optimal routes. Demonstrating hash tables, graphs, breadth-first search (BFS), and general trees. 
+Menu driven C++ program that loads campus data from four different text files. This program also lets the user find campus facilities, explore building connections, and find optimal routes. Demonstrating hash tables, graphs, breadth-first search (BFS), general trees, and tree traversals.
 
 ## Team Members
 
@@ -31,6 +31,12 @@ General department tree
 Tree traversals and department statistics
 
 Separate chaining collision strategy
+
+Facility connectivity report
+
+Graph Connectivity Report
+
+Facility Search by ID, name, and category
 
 ## Compile and Run
 
