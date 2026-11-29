@@ -214,6 +214,21 @@ int main(int argc, char* argv[]) {
 
             case 12: {
                 //member A search facility by category
+                string category;
+
+                cout << "Enter facility category: ";
+                getline(cin, category);
+
+                //check if user entered nothing
+                if (category.find_first_not_of(" \t\r\n") == string::npos) {
+                    cout << "Error: Cateogry cannot be empty.\n";
+                    break;
+                }
+
+                //search for facilities in that category
+                facilities.searchByCategory(category);
+
+                break;
             }
 
             case 13: {
