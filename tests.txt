@@ -304,7 +304,7 @@ Total                        10      100.0%
 0. Exit
 
 Enter your choice: 
-Invalid input. Enter a number from 1 to 11.
+Invalid input. Enter a number from 0 to 17.
 
 ====================================
         SMART CAMPUS SYSTEM
@@ -363,7 +363,7 @@ Total                        10      100.0%
 0. Exit
 
 Enter your choice: none
-Invalid input. Enter a number from 1 to 11.
+Invalid input. Enter a number from 0 to 17.
 
 ====================================
         SMART CAMPUS SYSTEM
