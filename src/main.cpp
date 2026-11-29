@@ -253,11 +253,20 @@ int main(int argc, char* argv[]) {
             }
 
             case 16: {
+                //member A facility category report
+                cout << "\nFacility Category Report:\n";
 
+                facilities.categoryReport();
+                break;
             }
 
             case 17: {
+                //member B graph connectivity report
+                cout << "\nGraph Connectivity Report:\n";
 
+                campus.DisplayConnectivityReport();
+
+                break;
             }
             case 0:
                 cout << "Exit program. Goodbye!\n";
