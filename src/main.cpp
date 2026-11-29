@@ -79,7 +79,7 @@ int main(int argc, char* argv[]) {
 
         //check for invalid menu input
         if (!(ss >> choice) || (ss >> extra)) {
-            cout << "Invalid input. Enter a number from 1 to 11.\n";
+            cout << "Invalid input. Enter a number from 1 to 17.\n";
             continue;
         }
         //menu choices
@@ -221,7 +221,7 @@ int main(int argc, char* argv[]) {
 
                 //check if user entered nothing
                 if (category.find_first_not_of(" \t\r\n") == string::npos) {
-                    cout << "Error: Cateogry cannot be empty.\n";
+                    cout << "Error: Category cannot be empty.\n";
                     break;
                 }
 

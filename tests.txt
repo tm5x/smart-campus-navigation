@@ -1,0 +1,645 @@
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 1
+F001 | Main Reading Room | Library | Library
+F002 | Tutoring Center | Library | Tutoring Center
+F003 | Student Services Office | Student Union | Student Services Office
+F004 | Computer Lab A | Science Building | Computer Lab
+F005 | Room 101 | Engineering Building | Classroom
+F006 | Computer Lab B | Engineering Building | Computer Lab
+F007 | Room 101 | Business Building | Classroom
+F008 | Fitness Center | Gym | Recreation
+F009 | Room 205 | Science Building | Classroom
+F010 | Research Help Desk | Library | Library
+Total facilities: 10
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 2
+Enter facility ID: foo4
+Invalid format: an ID is F followed by exactly three digits.
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 2
+Enter facility ID: f004
+Found: F004 | Computer Lab A | Science Building | Computer Lab
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 2
+Enter facility ID: F099
+Not found: no facility with ID F099.
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 2
+Enter facility ID: X12
+Invalid format: an ID is F followed by exactly three digits.
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 11
+Enter facility name: room 101
+F005 | Room 101 | Engineering Building | Classroom
+F007 | Room 101 | Business Building | Classroom
+Matches: 2
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 12
+Enter facility category: computer lab
+F004 | Computer Lab A | Science Building | Computer Lab
+F006 | Computer Lab B | Engineering Building | Computer Lab
+Matches: 2
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 12  
+Enter facility category: Cafe
+No facilities in category "Cafe".
+Matches: 0
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 12
+Enter facility category: 
+Error: Cateogry cannot be empty.
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 16
+
+Facility Category Report:
+Category                  Count  Percentage
+Library                       2       20.0%
+Tutoring Center               1       10.0%
+Student Services Office       1       10.0%
+Computer Lab                  2       20.0%
+Classroom                     3       30.0%
+Recreation                    1       10.0%
+Total                        10      100.0%
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 
+Invalid input. Enter a number from 1 to 11.
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 16
+
+Facility Category Report:
+Category                  Count  Percentage
+Library                       2       20.0%
+Tutoring Center               1       10.0%
+Student Services Office       1       10.0%
+Computer Lab                  2       20.0%
+Classroom                     3       30.0%
+Recreation                    1       10.0%
+Total                        10      100.0%
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: none
+Invalid input. Enter a number from 1 to 11.
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 16
+
+Facility Category Report:
+Category                  Count  Percentage
+Library                       2       20.0%
+Tutoring Center               1       10.0%
+Student Services Office       1       10.0%
+Computer Lab                  2       20.0%
+Classroom                     3       30.0%
+Recreation                    1       10.0%
+Total                        10      100.0%
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 6
+Enter department name: Robotics, parent Computer Science
+Enter parent department: c
+Error: Parent department not found: c
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 6
+Enter department name: Robotics
+Enter parent department: computer science
+Department added successfully.
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 8
+
+Department Hierarchy:
+University
+    College of Engineering
+        Computer Science
+            Robotics
+        Electrical Engineering
+    College of Science
+        Mathematics
+        Physics
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 9
+
+Preorder Traversal:
+University
+College of Engineering
+Computer Science
+Robotics
+Electrical Engineering
+College of Science
+Mathematics
+Physics
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 13
+
+Postorder Traversal:
+Robotics
+Computer Science
+Electrical Engineering
+College of Engineering
+Mathematics
+Physics
+College of Science
+University
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 14
+
+Level-Order Traversal:
+University
+College of Engineering
+College of Science
+Computer Science
+Electrical Engineering
+Mathematics
+Physics
+Robotics
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 15
+
+Department Statistics:
+Total departments: 8
+Leaf departments: 4
+Tree height: 3
+
+====================================
+        SMART CAMPUS SYSTEM
+====================================
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Preorder traversal
+10. Find shortest path between buildings
+11. Search facility by name
+12. Search facility by category
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit
+
+Enter your choice: 0   
+Exit program. Goodbye!
+PS C:\Users\trent\OneDrive\Documents\Code\smart-campus-navigation\smart-campus-navigation> 
