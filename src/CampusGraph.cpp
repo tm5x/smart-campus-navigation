@@ -93,12 +93,12 @@ void CampusGraph::DisplayGraph() {
         cout << "No buildings" << endl;
         return;
     }
-    for (int i = 0; i < buildings.size(); i++) {
+    for (size_t i = 0; i < buildings.size(); i++) {
         cout << buildings[i].buildingName << endl;
         if (buildings[i].neighbors.size() == 0) {
             cout << "No connections" << endl;
         }
-        for (int j = 0; j < buildings[i].neighbors.size(); j++) {
+        for (size_t j = 0; j < buildings[i].neighbors.size(); j++) {
             cout << buildings[i].neighbors[j] << endl;
         }
     }
@@ -110,13 +110,13 @@ void CampusGraph::DisplayStats() {
 
     int TotalDegree = 0;
 
-    for (int i = 0; i < buildings.size(); i++) {
+    for (size_t i = 0; i < buildings.size(); i++) {
         TotalDegree += buildings[i].neighbors.size();
     } 
     int TotalConnections = TotalDegree/2;
     cout << "Total connections: " << TotalConnections << endl;
 
-    for (int i = 0; i < buildings.size(); i++) {
+    for (size_t i = 0; i < buildings.size(); i++) {
         cout << buildings[i].buildingName << " Degree: " << buildings[i].neighbors.size() << endl;
     }
 }
@@ -138,7 +138,7 @@ void CampusGraph::bfs(string buildingName) {
         int current = b.front();
         b.pop();
         cout << buildings[current].buildingName << endl;
-        for (int j = 0; j < buildings[current].neighbors.size(); j++) {
+        for (size_t j = 0; j < buildings[current].neighbors.size(); j++) {
             int neighborIndex = FindBuilding(buildings[current].neighbors[j]);
             if (neighborIndex == -1) {
                 continue;
@@ -273,7 +273,7 @@ void CampusGraph::DisplayConnectivityReport() {
 
     int TotalDegree = 0;
 
-    for (int i = 0; i < buildings.size(); i++) {
+    for (size_t i = 0; i < buildings.size(); i++) {
         TotalDegree += buildings[i].neighbors.size();
     } 
     int TotalConnections = TotalDegree/2;
@@ -285,16 +285,16 @@ void CampusGraph::DisplayConnectivityReport() {
 
     else {
         // first find the highest degree, then print buildings that have it
-        int HighestDegree = 0;
+        size_t HighestDegree = 0;
 
-        for (int i = 0; i < buildings.size(); i++) {
+        for (size_t i = 0; i < buildings.size(); i++) {
             if (buildings[i].neighbors.size() > HighestDegree) {
                 HighestDegree = buildings[i].neighbors.size();
             }
         }
         cout << "Highest Degree (" << HighestDegree << "): ";
 
-        for (int i = 0; i < buildings.size(); i++) {
+        for (size_t i = 0; i < buildings.size(); i++) {
             if (buildings[i].neighbors.size() == HighestDegree) {
                 cout << buildings[i].buildingName << " ";
             } 
@@ -307,7 +307,7 @@ void CampusGraph::DisplayConnectivityReport() {
     bool IsolatedBuilding = false;
 
     cout << "Isolated Buildings: ";
-    for (int i = 0; i < buildings.size(); i++) {
+    for (size_t i = 0; i < buildings.size(); i++) {
         if (buildings[i].neighbors.size() == 0) {
             IsolatedBuilding = true;
             cout << buildings[i].buildingName << " ";
@@ -322,7 +322,7 @@ void CampusGraph::DisplayConnectivityReport() {
     // count connected components: BFS started from an unvisited building finds one new group
     vector<bool>visited(buildings.size(), false);
     int Components = 0;
-    for (int i = 0; i < buildings.size(); i++) {
+    for (size_t i = 0; i < buildings.size(); i++) {
         if (visited[i] == true) {
             continue;
         }
@@ -336,7 +336,7 @@ void CampusGraph::DisplayConnectivityReport() {
             while (!c.empty()) {
                 int current = c.front();
                 c.pop();
-                for (int j = 0; j < buildings[current].neighbors.size(); j++) {
+                for (size_t j = 0; j < buildings[current].neighbors.size(); j++) {
                       int neighborIndex = FindBuilding(buildings[current].neighbors[j]);
                       if (neighborIndex == -1) {
                         continue;
