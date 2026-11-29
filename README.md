@@ -40,4 +40,24 @@ Facility Search by ID, name, and category
 
 ## Compile and Run
 
-Run from the project root: g++ -std=c++17 -Wall -Wextra src/*.cpp -o campus
+Run these commands from the project root (the folder that contains `src/`, `include/` and `data/`).
+
+Compile:
+
+```
+g++ -std=c++17 -Wall -Wextra src/*.cpp -o campus
+```
+
+Run on Linux / macOS:
+
+```
+./campus
+```
+
+Run on Windows (PowerShell):
+
+```
+.\campus.exe
+```
+
+By default the program loads its files from `data/`. To use a different data folder, pass it as an argument, for example `./campus tests/edge`.
