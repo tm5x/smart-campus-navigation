@@ -59,5 +59,3 @@ Run on Windows (PowerShell):
 ```
 .\campus.exe
 ```
-
-By default the program loads its files from `data/`. To use a different data folder, pass it as an argument, for example `./campus tests/edge`.
