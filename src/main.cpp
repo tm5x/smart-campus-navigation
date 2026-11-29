@@ -23,7 +23,7 @@ int main(int argc, char* argv[]) {
     }
 
     //member A - facilites
-    FacilityDatabase facilites;
+    FacilityDatabase facilities;
     
     //member C - department tree
     DepartmentTree departments;
@@ -33,7 +33,7 @@ int main(int argc, char* argv[]) {
 
     campus.LoadBuildings(dataDirectory + "/buildings.txt");
     campus.LoadConnections(dataDirectory + "/connections.txt");
-    facilites.load(dataDirectory + "/facilities.txt", campus);
+    facilities.load(dataDirectory + "/facilities.txt", campus);
     departments.loadFromFile(dataDirectory + "/departments.txt");
 
 
