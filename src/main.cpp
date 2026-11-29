@@ -87,7 +87,7 @@ int main(int argc, char* argv[]) {
 
             case 1: {
                 //member A - view all facilities
-                facilites.displayAll();
+                facilities.displayAll();
                 break;
             }
 
@@ -98,7 +98,7 @@ int main(int argc, char* argv[]) {
                 cout << "Enter facility ID: ";
                 getline(cin, id);
 
-                facilites.searchById(id);
+                facilities.searchById(id);
                 break;
             }
 
@@ -208,7 +208,7 @@ int main(int argc, char* argv[]) {
                 cout << "Enter facility name: ";
                 getline(cin, name);
 
-                facilites.searchByName(name);
+                facilities.searchByName(name);
                 break;
             }
 
